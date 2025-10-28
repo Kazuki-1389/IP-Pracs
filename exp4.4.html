@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Convert String to Uppercase and Lowercase</title>
+</head>
+<body>
+
+  <h2>String Case Converter</h2>
+
+  <!-- Input field for the string -->
+  <input type="text" id="inputString" placeholder="Enter your string" /><br><br>
+
+  <!-- Button to trigger conversion -->
+  <button onclick="convertString()">Convert</button><br><br>
+
+  <!-- Text area to display the result -->
+  <textarea id="output" rows="4" cols="50" readonly></textarea><br><br>
+
+  <script>
+    function convertString() {
+      // Get the input string from the input field
+      let inputString = document.getElementById('inputString').value;
+
+      // Convert the string to uppercase and lowercase
+      let upperCaseString = inputString.toUpperCase();
+      let lowerCaseString = inputString.toLowerCase();
+
+      // Display the result in the textarea
+      document.getElementById('output').value = 
+        `Uppercase: ${upperCaseString}\nLowercase: ${lowerCaseString}`;
+    }
+  </script>
+
+</body>
+</html>

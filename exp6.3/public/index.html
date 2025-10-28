@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>MongoDB CRUD Test</title>
+</head>
+<body>
+  <h2>MongoDB CRUD Test</h2>
+
+  <h3>Add User</h3>
+  <input id="name" placeholder="Name">
+  <input id="age" placeholder="Age" type="number">
+  <input id="city" placeholder="City">
+  <button onclick="addUser()">Add</button>
+
+  <h3>All Users</h3>
+  <button onclick="getUsers()">Refresh</button>
+  <pre id="output"></pre>
+
+  <h3>Update User</h3>
+  <input id="uname" placeholder="Name to update">
+  <input id="uage" placeholder="New Age" type="number">
+  <button onclick="updateUser()">Update</button>
+
+  <h3>Delete User</h3>
+  <input id="dname" placeholder="Name to delete">
+  <button onclick="deleteUser()">Delete</button>
+
+  <script>
+    async function addUser() {
+      const name = document.getElementById('name').value;
+      const age = document.getElementById('age').value;
+      const city = document.getElementById('city').value;
+
+      await fetch('/users', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ name, age: parseInt(age), city })
+      });
+      alert('User added!');
+      getUsers();
+    }
+
+    async function getUsers() {
+      const res = await fetch('/users');
+      const data = await res.json();
+      document.getElementById('output').textContent = JSON.stringify(data, null, 2);
+    }
+
+    async function updateUser() {
+      const name = document.getElementById('uname').value;
+      const age = document.getElementById('uage').value;
+
+      await fetch('/users/' + name, {
+        method: 'PUT',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ age: parseInt(age) })
+      });
+      alert('User updated!');
+      getUsers();
+    }
+
+    async function deleteUser() {
+      const name = document.getElementById('dname').value;
+
+      await fetch('/users/' + name, { method: 'DELETE' });
+      alert('User deleted!');
+      getUsers();
+    }
+
+    // Load users initially
+    getUsers();
+  </script>
+</body>
+</html>

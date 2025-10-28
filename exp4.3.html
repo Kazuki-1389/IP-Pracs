@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Find Substring Position</title>
+</head>
+<body>
+
+  <h2>Find the Position of a Substring</h2>
+
+  <!-- Input fields for the main string and the substring -->
+  <textarea id="mainString" placeholder="Enter the main string"></textarea><br><br>
+  <textarea id="subString" placeholder="Enter the substring"></textarea><br><br>
+
+  <!-- Button to trigger the search -->
+  <button onclick="findSubstringPosition()">Find Position</button><br><br>
+
+  <!-- Display the result -->
+  <p id="result"></p>
+
+  <script>
+    function findSubstringPosition() {
+      // Get the main string and the substring from input fields
+      let mainString = document.getElementById('mainString').value;
+      let subString = document.getElementById('subString').value;
+
+      // Check if both strings are provided
+      if (mainString === '' || subString === '') {
+        document.getElementById('result').textContent = "Please enter both a main string and a substring.";
+        return;
+      }
+
+      // Find the position of the substring within the main string using indexOf
+      let position = mainString.indexOf(subString);
+
+      // Display the result
+      if (position !== -1) {
+        document.getElementById('result').textContent = `The substring was found at position: ${position}`;
+      } else {
+        document.getElementById('result').textContent = "Substring not found!";
+      }
+    }
+  </script>
+
+</body>
+</html>

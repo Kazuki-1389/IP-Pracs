@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>JavaScript Event Handlers</title>
+</head>
+<body>
+  <h2>JavaScript Event Handler Example</h2>
+
+  <!-- 1. onClick Event -->
+  <button onclick="showMessage()">Click Me</button>
+  <p id="msg"></p>
+
+  <!-- 2. onMouseOver Event -->
+  <h3 onmouseover="changeColor(this)" onmouseout="resetColor(this)">
+    Hover over this text
+  </h3>
+
+  <!-- 3. onChange Event -->
+  <p>Select your favorite color:</p>
+  <select onchange="showColor(this)">
+    <option value="">--Select--</option>
+    <option value="Red">Red</option>
+    <option value="Blue">Blue</option>
+    <option value="Green">Green</option>
+  </select>
+  <p id="colorResult"></p>
+
+  <script>
+    // onClick event
+    function showMessage() {
+      document.getElementById("msg").innerHTML = "Button was clicked!";
+    }
+
+    // onMouseOver / onMouseOut events
+    function changeColor(element) {
+      element.style.color = "red";
+    }
+    function resetColor(element) {
+      element.style.color = "black";
+    }
+
+    // onChange event
+    function showColor(select) {
+      document.getElementById("colorResult").innerHTML = 
+        "You selected: " + select.value;
+    }
+  </script>
+</body>
+</html>

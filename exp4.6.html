@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Circle Area using Math.PI</title>
+</head>
+<body>
+  <h2>Circle Area Calculator using Math.PI</h2>
+
+  <p>Value of PI: <span id="pi-value"></span></p>
+
+  <p>Enter Radius: <input type="number" id="radius" placeholder="Enter radius"></p>
+  <button onclick="showCircleArea()">Calculate Area</button>
+
+  <p id="output"></p>
+
+  <script>
+    // Display PI value
+    document.getElementById("pi-value").textContent = Math.PI;
+
+    // Function to calculate area of circle
+    function showCircleArea() {
+      let radius = document.getElementById("radius").value;
+      if (radius) {
+        let area = Math.PI * radius * radius;
+        document.getElementById("output").innerHTML = 
+          "Area of circle = " + area.toFixed(2);
+      } else {
+        document.getElementById("output").innerHTML = 
+          "Please enter a radius!";
+      }
+    }
+  </script>
+</body>
+</html>

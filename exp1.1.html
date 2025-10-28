@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Show Input values</title>
+</head>
+<body>
+    <h2>Input Types</h2>
+    <form id='myForm'>
+        <label for="favcolor">
+            Choose a color:
+            <input type="color" name="favcolor">
+        </label>
+        <br>
+        <br>
+        <label for="bday"> 
+            Select a date:
+            <input type="date" name="bday">
+        </label>
+        <br>
+        <br>
+        <label for="emailID">
+            Email Address:
+            <input type="email" name="emailID">
+        </label>
+        <br>
+        <br>
+        <button type="submit">Submit</button>
+    </form>
+
+    <h3>Results:</h3>
+    <p id="output"></p>
+
+    <script>
+        document.getElementById('myForm').addEventListener('submit',function(e){
+            e.preventDefault();
+            const color = this.favcolor.value;
+            const date = this.bday.value;
+            const email = this.emailID.value;
+
+            document.getElementById('output').innerHTML=`
+            <strong>Favorite Color:</strong> ${color}<br>
+            <strong>Selected Date:</strong> ${date}<br>
+            <strong>Email Address:</strong> ${email}`
+        })
+    </script>
+</body>
+</html>
